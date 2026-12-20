@@ -1,0 +1,13 @@
+import { type Institution, type OutputReference, type EvidenceDatum, type SupervisorRegistryDatum, type SupervisorRegistryParameters } from "./types.js";
+export declare function assertHexLength(value: string, expectedBytes: number, fieldName: string): void;
+export declare function assertVerificationKeyHash(value: string, fieldName?: string): void;
+export declare function assertPolicyId(value: string, fieldName?: string): void;
+export declare function assertAssetName(value: string, fieldName?: string): void;
+export declare function assertCommitment(value: string, fieldName?: string): void;
+export declare function assertVersion(version: bigint): void;
+export declare function assertOutputReference(reference: OutputReference): void;
+export declare function assertInstitution(institution: Institution): void;
+export declare function assertInstitutions(institutions: Institution[]): void;
+export declare function assertSupervisorRegistryParameters(parameters: SupervisorRegistryParameters): void;
+export declare function assertSupervisorRegistryDatum(datum: SupervisorRegistryDatum): void;
+export declare function assertEvidenceDatum(datum: EvidenceDatum): void;

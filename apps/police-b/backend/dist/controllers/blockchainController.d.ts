@@ -1,0 +1,12 @@
+import type { Request, Response } from 'express';
+export declare function getBlockchainStatus(_req: Request, res: Response): Promise<void>;
+export declare function handleInitializeRegistry(req: Request, res: Response): Promise<void>;
+export declare function handleUpdateSupervisor(req: Request, res: Response): Promise<void>;
+export declare function handlePrepareRegisterEvidence(req: Request, res: Response): Promise<void>;
+export declare function handlePrepareInitiateTransfer(req: Request, res: Response): Promise<void>;
+export declare function handlePrepareAcceptTransfer(req: Request, res: Response): Promise<void>;
+export declare function handleGetOperation(req: Request, res: Response): Promise<void>;
+export declare function handleAttachWitness(req: Request, res: Response): Promise<void>;
+export declare function handleSubmitOperation(req: Request, res: Response): Promise<void>;
+export declare function handleReconcileOperation(req: Request, res: Response): Promise<void>;
+export declare function handleListOperations(_req: Request, res: Response): Promise<void>;

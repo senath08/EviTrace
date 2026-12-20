@@ -1,0 +1,16 @@
+import { type Data } from "@meshsdk/core";
+import { InstitutionKind, type Institution, type OutputReference, type SupervisorRegistryParameters, type SupervisorRegistryDatum, type RegistryMintAction, type RegistrySpendAction, type EvidenceValidatorParameters, type EvidenceDatum, type EvidenceMintAction, type EvidenceSpendAction } from "./types.js";
+export declare function encodePlutusData(data: Data): string;
+export declare function serializeOption(value: Data | null): Data;
+export declare function serializeOutputReference(reference: OutputReference): Data;
+export declare function serializeInstitutionKind(kind: InstitutionKind): Data;
+export declare function serializeInstitution(institution: Institution): Data;
+export declare function serializeInstitutions(institutions: Institution[]): Data[];
+export declare function serializeSupervisorRegistryParameters(parameters: SupervisorRegistryParameters): Data[];
+export declare function serializeSupervisorRegistryDatum(datum: SupervisorRegistryDatum): Data;
+export declare function serializeRegistryMintAction(action: RegistryMintAction): Data;
+export declare function serializeRegistrySpendAction(action: RegistrySpendAction): Data;
+export declare function serializeEvidenceValidatorParameters(parameters: EvidenceValidatorParameters): Data[];
+export declare function serializeEvidenceDatum(datum: EvidenceDatum): Data;
+export declare function serializeEvidenceMintAction(action: EvidenceMintAction): Data;
+export declare function serializeEvidenceSpendAction(action: EvidenceSpendAction): Data;

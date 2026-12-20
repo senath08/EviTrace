@@ -1,0 +1,17 @@
+node_modules/
+dist/
+coverage/
+.gad-data/
+.env
+.env.*
+!.env.example
+keys.json
+*.sqlite
+*.sqlite-*
+*.db
+*.pem
+*.key
+*.skey
+*.zip
+*.bak
+package-lock.json
