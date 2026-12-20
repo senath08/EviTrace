@@ -1,0 +1,59 @@
+# Node.js dependencies
+node_modules/
+
+# Build outputs
+dist/
+build/
+coverage/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Uploaded files
+uploads/*
+!uploads/.gitkeep
+
+# Blockchain private keys
+*.skey
+*.pem
+*.key
+secrets/
+private-keys/
+wallet-seeds/
+
+# Logs
+*.log
+logs/
+
+# Local database files
+*.db
+*.sqlite
+*.sqlite3
+*.dump
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Temporary files
+tmp/
+temp/
+
+uploads/
+
+# Cardano Preprod integration testing credentials
+/packages/blockchain-sdk/.env.preprod-test 
+
+#Temperory Aiken debugging bluepprint
+/blockchain/cardano/plutus.debug.json
+
+blockchain/midnight/.deployment-wallet-seed
+# Midnight generated contract artifacts
+blockchain/midnight/contracts/managed/
+blockchain/midnight/deployment-console/dist/
+
+# Midnight deployment credentials
+blockchain/midnight/.deployment-wallet-seed
+blockchain/midnight/.env.deployment
