@@ -13,7 +13,7 @@ import {
 } from '../config/blockchain.js';
 
 function utxoKey(txHash: string, outputIndex: number): string {
-    return `${txHash.toLowerCase()}#{outputIndex}`;
+    return `${txHash.toLowerCase()}#${outputIndex}`;
 }
 
 export async function prepareTreasuryFunding(
@@ -37,7 +37,7 @@ export async function prepareTreasuryFunding(
         }> (`
             SELECT tx_hash, output_index
             FROM utxo_reservations
-            WHERE status ON ('ACTIVE', 'CONSUMED')  
+            WHERE status IN ('ACTIVE', 'CONSUMED')  
         `);
         
         const reservedSet = new Set(
@@ -142,7 +142,7 @@ export async function reserveTransactionInputs(
         await client.query(
             `INSERT INTO utxo_reservations (tx_hash, output_index, operation_id, purpose, status)
             VALUES ($1, $2, $3, $4, 'ACTIVE')
-            ON CONFLICT (tx_status, output_index) DO NOTHING`,
+            ON CONFLICT (tx_hash, output_index) DO NOTHING`,
             [txHash, outputIndex, operationId, extra.purpose]
         );
     }
