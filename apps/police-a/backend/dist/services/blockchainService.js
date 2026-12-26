@@ -4,6 +4,7 @@ import { createCardanoBuilder, getCardanoDeployment, getCardanoProvider, getLoca
 import { generateId } from '../utils/crypto.js';
 import { computeSaltedCommitment, persistentCommitmentOpening, } from './commitmentService.js';
 import { fetchCurrentStateUtxo, prepareTreasuryFunding, reserveTransactionInputs, } from './treasuryService.js';
+import { Transaction } from '@meshsdk/core-cst';
 function stringifyBigInt(obj) {
     return JSON.stringify(obj, (_key, value) => typeof value === 'bigint' ? value.toString() : value);
 }
@@ -447,7 +448,14 @@ export async function attachPartialWitness(operationId, witnessCbor) {
             throw new Error(`Cannot attach witness while operation is in status '${op.status}'.`);
         }
         const baseTx = op.signed_tx_cbor || op.unsigned_tx_cbor;
-        const merged = await mergeTransactionWitnesses(baseTx, [witnessCbor]);
+        let normalizedWitnessCbor = witnessCbor.trim().toLowerCase();
+        if (normalizedWitnessCbor.startsWith('84')) {
+            const signedTx = Transaction.fromCbor(normalizedWitnessCbor);
+            normalizedWitnessCbor = signedTx.witnessSet().toCbor();
+        }
+        const merged = await mergeTransactionWitnesses(baseTx, [
+            normalizedWitnessCbor,
+        ]);
         const nextStatus = merged.isComplete
             ? 'READY_FOR_SUBMISSION'
             : 'AWAITING_SIGNATURES';

@@ -30,6 +30,7 @@ import {
   prepareTreasuryFunding,
   reserveTransactionInputs,
 } from './treasuryService.js';
+import { Transaction } from '@meshsdk/core-cst';
 
 function stringifyBigInt(obj: unknown): string {
   return JSON.stringify(obj, (_key, value) =>
@@ -644,7 +645,18 @@ export async function attachPartialWitness(
     }
 
     const baseTx = op.signed_tx_cbor || op.unsigned_tx_cbor;
-    const merged = await mergeTransactionWitnesses(baseTx, [witnessCbor]);
+
+    let normalizedWitnessCbor = witnessCbor.trim().toLowerCase();
+    if (normalizedWitnessCbor.startsWith('84')) {
+      const signedTx = Transaction.fromCbor(
+        normalizedWitnessCbor as Parameters<typeof Transaction.fromCbor>[0]
+      );
+      normalizedWitnessCbor = signedTx.witnessSet().toCbor();
+    }
+
+    const merged = await mergeTransactionWitnesses(baseTx, [
+      normalizedWitnessCbor,
+    ]);
 
     const nextStatus = merged.isComplete
       ? 'READY_FOR_SUBMISSION'
@@ -686,7 +698,6 @@ export async function attachPartialWitness(
     client.release();
   }
 }
-
 /**
  * 7. Broadcast a fully signed transaction to Cardano Preprod.
  */

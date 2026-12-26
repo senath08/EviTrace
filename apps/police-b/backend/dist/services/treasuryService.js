@@ -2,7 +2,7 @@ import { Transaction } from '@meshsdk/core-cst';
 import { getUtxoReference, } from '@evitrace/blockchain-sdk';
 import { getCardanoProvider, getLocalDeployedInstitution, getTreasuryAddress, } from '../config/blockchain.js';
 function utxoKey(txHash, outputIndex) {
-    return `${txHash.toLowerCase()}#{outputIndex}`;
+    return `${txHash.toLowerCase()}#${outputIndex}`;
 }
 export async function prepareTreasuryFunding(client, options = {}) {
     const provider = getCardanoProvider();
@@ -13,7 +13,7 @@ export async function prepareTreasuryFunding(client, options = {}) {
     const reservedRows = await client.query(`
             SELECT tx_hash, output_index
             FROM utxo_reservations
-            WHERE status ON ('ACTIVE', 'CONSUMED')  
+            WHERE status IN ('ACTIVE', 'CONSUMED')  
         `);
     const reservedSet = new Set(reservedRows.rows.map((r) => utxoKey(r.tx_hash, r.output_index)));
     const availableUtxos = fetchedUtxos.filter((u) => !reservedSet.has(utxoKey(u.input.txHash, u.input.outputIndex)));
@@ -74,7 +74,7 @@ export async function reserveTransactionInputs(client, operationId, unsignedTxCb
         seen.add(key);
         await client.query(`INSERT INTO utxo_reservations (tx_hash, output_index, operation_id, purpose, status)
             VALUES ($1, $2, $3, $4, 'ACTIVE')
-            ON CONFLICT (tx_status, output_index) DO NOTHING`, [txHash, outputIndex, operationId, extra.purpose]);
+            ON CONFLICT (tx_hash, output_index) DO NOTHING`, [txHash, outputIndex, operationId, extra.purpose]);
     }
 }
 export async function fetchCurrentStateUtxo(address, assetUnit) {
